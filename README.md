@@ -1,21 +1,24 @@
-# Trigger Short Exercise 2025
-Trigger short exercise CMS DAS @ Fermilab LPC (January 13-17, 2025)
+# Trigger Short Exercise 2027
+Trigger short exercise CMS DAS @ Fermilab LPC (January 11-16, 2027)
 
-See DAS twiki for detailed instructions:
+See DAS twiki for detailed instructions [to-do: migrate from Twiki to https://fnallpc.github.io/TriggerDAS/index.html]:
 https://twiki.cern.ch/twiki/bin/viewauth/CMS/SWGuideCMSDataAnalysisSchoolLPC2025TriggerExercise
 
 ## Setup the work area
 Set up the CMSSW environment and clone the repository from github for the trigger exercise:
 
 ```    
-source /cvmfs/cms.cern.ch/cmsset_default.csh
-setenv SCRAM_ARCH slc7_amd64_gcc700
-cd nobackup/
-cmsrel CMSSW_10_6_31_patch1
-cd CMSSW_10_6_31_patch1/src
+source /cvmfs/cms.cern.ch/cmsset_default.sh
+
+mkdir -p ~/nobackup/cmsdas/Trigger
+cd ~/nobackup/cmsdas/Trigger
+cmsrel CMSSW_14_0_8 
+cd CMSSW_14_0_8/src
 cmsenv
-git clone https://github.com/ddiaz006/ShortExerciseTrigger2024.git
-scram b -j 4
+
+git clone git@github.com:FNALLPC/TriggerDAS.git 
+
+scram b -j 4 
 ```
 
 ## Jupyter noteboooks
