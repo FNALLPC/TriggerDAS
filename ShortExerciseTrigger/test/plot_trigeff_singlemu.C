@@ -27,7 +27,7 @@ void plot_trigeff_singlemu (const TString& infile = "histos_SingleMuTrigAnalyzer
   c_pt->SetGrid(1,1);
   c_pt->cd();
 
-  TH2F* h_pt_axis = new TH2F("h_pt_axis",";p_{T} [GeV];Efficiency of HLT_IsoMu22",100,0,100,20,0,1);
+  TH2F* h_pt_axis = new TH2F("h_pt_axis",";p_{T} [GeV];Efficiency of HLT_IsoMu24",100,0,100,20,0,1);
   h_pt_axis->GetYaxis()->SetTitleOffset(0.98);
   h_pt_axis->Draw();
   
@@ -36,9 +36,8 @@ void plot_trigeff_singlemu (const TString& infile = "histos_SingleMuTrigAnalyzer
   h_pt_eff->SetMarkerColor(kRed);
   
   h_pt_eff->Draw("pe same");
-  c_pt->SaveAs("HLT_IsoMu24_effpT.pdf");
-  c_pt->SaveAs("HLT_IsoMu24_effpT.png");
-  
+  c_pt->SaveAs("IsoMu24_Efficiency_vs_pt.pdf");
+    
   // ---- efficiency vs eta
   
   TH1F* h_eta_denom = (TH1F*) f_in->Get("singleMuTrigAnalyzerMiniAOD/h_eta_probe_all");
@@ -48,7 +47,7 @@ void plot_trigeff_singlemu (const TString& infile = "histos_SingleMuTrigAnalyzer
   c_eta->SetGrid(1,1);
   c_eta->cd();
 
-  TH2F* h_eta_axis = new TH2F("h_eta_axis",";#eta;Efficiency of HLT_IsoMu22",100,-3.,3.,20,0,1);
+  TH2F* h_eta_axis = new TH2F("h_eta_axis",";#eta;Efficiency of HLT_IsoMu24",100,-3.,3.,20,0,1);
   h_eta_axis->GetYaxis()->SetTitleOffset(0.98);
   h_eta_axis->Draw();
   
@@ -57,8 +56,7 @@ void plot_trigeff_singlemu (const TString& infile = "histos_SingleMuTrigAnalyzer
   h_eta_eff->SetMarkerColor(kRed);
   
   h_eta_eff->Draw("pe same");
-  c_eta->SaveAs("HLT_IsoMu24_effETA.pdf");
-  c_eta->SaveAs("HLT_IsoMu24_effETA.png");
+  c_eta->SaveAs("IsoMu24_Efficiency_vs_eta.pdf");
 
   // ---- efficiency vs phi
   
@@ -69,7 +67,7 @@ void plot_trigeff_singlemu (const TString& infile = "histos_SingleMuTrigAnalyzer
   c_phi->SetGrid(1,1);
   c_phi->cd();
 
-  TH2F* h_phi_axis = new TH2F("h_phi_axis",";#phi;Efficiency of HLT_IsoMu22",100,-3.14,3.14,20,0,1);
+  TH2F* h_phi_axis = new TH2F("h_phi_axis",";#phi;Efficiency of HLT_IsoMu24",100,-3.14,3.14,20,0,1);
   h_phi_axis->GetYaxis()->SetTitleOffset(0.98);
   h_phi_axis->Draw();
   
@@ -78,8 +76,6 @@ void plot_trigeff_singlemu (const TString& infile = "histos_SingleMuTrigAnalyzer
   h_phi_eff->SetMarkerColor(kRed);
   
   h_phi_eff->Draw("pe same");
-  c_phi->SaveAs("HLT_IsoMu24_effPhi.pdf");
-  c_phi->SaveAs("HLT_IsoMu24_effPhi.png");
- 
+  c_phi->SaveAs("IsoMu24_Efficiency_vs_phi.pdf");
   return;
 }

@@ -11,7 +11,7 @@ process.load('Configuration.EventContent.EventContent_cff')
 process.load('Configuration.StandardSequences.GeometryRecoDB_cff')
 process.load('Configuration.StandardSequences.MagneticField_AutoFromDBCurrent_cff')
 process.load('Configuration.StandardSequences.EndOfProcess_cff')
-process.load("Configuration.StandardSequences.FrontierConditions_GlobalTag_condDBv2_cff")
+process.load("Configuration.StandardSequences.FrontierConditions_GlobalTag_cff")
 
 process.maxEvents = cms.untracked.PSet(
     input = cms.untracked.int32(-1)
@@ -19,14 +19,16 @@ process.maxEvents = cms.untracked.PSet(
 
 # Input source
 process.source = cms.Source("PoolSource",
-#   fileNames = cms.untracked.vstring('/store/data/Run2016G/SingleMuon/MINIAOD/23Sep2016-v1/1110000/A2C0F697-B19C-E611-A4D8-F04DA275BFF2.root'),
-   fileNames = cms.untracked.vstring('/store/user/cmsdas/2024/short_exercises/Trigger/skim_dimu20_SingleMuon_2016G_ReReco_180k.root'), # skimmed file on EOS at LPC
+                            fileNames = cms.untracked.vstring(
+                                    'file:/eos/uscms/store/user/cmsdas/2025/short_exercises/trigger/skimmedMINIAOD_Muon_2023/skim_1.root',
+                                    'file:/eos/uscms/store/user/cmsdas/2025/short_exercises/trigger/skimmedMINIAOD_Muon_2023/skim_2.root',
+                                    'file:/eos/uscms/store/user/cmsdas/2025/short_exercises/trigger/skimmedMINIAOD_Muon_2023/skim_3.root',
+                                    'file:/eos/uscms/store/user/cmsdas/2025/short_exercises/trigger/skimmedMINIAOD_Muon_2023/skim_4.root',
+                            ),
 )
 
 
-process.options = cms.untracked.PSet(
-
-)
+process.options = cms.untracked.PSet()
 
 # Production Info
 process.configurationMetadata = cms.untracked.PSet(
@@ -38,16 +40,15 @@ process.configurationMetadata = cms.untracked.PSet(
 # Output definition
 
 process.TFileService = cms.Service("TFileService",
-                                       fileName = cms.string('histos_SingleMuTrigAnalyzer.root')
-                                   )
+                                   fileName = cms.string('histos_SingleMuTrigAnalyzer.root')
+)
 
 ### analyzer configuration
-
 process.singleMuTrigAnalyzerMiniAOD = cms.EDAnalyzer("SingleMuTrigAnalyzerMiniAOD")
-process.singleMuTrigAnalyzerMiniAOD.triggerName = cms.untracked.string("HLT_IsoMu24_v2")
+process.singleMuTrigAnalyzerMiniAOD.triggerName = cms.untracked.string("HLT_IsoMu24_v17")
 process.singleMuTrigAnalyzerMiniAOD.verbose = cms.untracked.bool(False)
 
-process.GlobalTag.globaltag = "80X_dataRun2_2016SeptRepro_v3"
+process.GlobalTag.globaltag = "140X_dataRun3_Prompt_v2"
 
 # Path and EndPath definitions
 process.HLTanalyzers = cms.Path(process.singleMuTrigAnalyzerMiniAOD)
